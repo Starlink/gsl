@@ -242,9 +242,9 @@ int gsl_matrix_ushort_add (gsl_matrix_ushort * a, const gsl_matrix_ushort * b);
 int gsl_matrix_ushort_sub (gsl_matrix_ushort * a, const gsl_matrix_ushort * b);
 int gsl_matrix_ushort_mul_elements (gsl_matrix_ushort * a, const gsl_matrix_ushort * b);
 int gsl_matrix_ushort_div_elements (gsl_matrix_ushort * a, const gsl_matrix_ushort * b);
-int gsl_matrix_ushort_scale (gsl_matrix_ushort * a, const double x);
-int gsl_matrix_ushort_add_constant (gsl_matrix_ushort * a, const double x);
-int gsl_matrix_ushort_add_diagonal (gsl_matrix_ushort * a, const double x);
+int gsl_matrix_ushort_scale (gsl_matrix_ushort * a, const unsigned short x);
+int gsl_matrix_ushort_add_constant (gsl_matrix_ushort * a, const unsigned short x);
+int gsl_matrix_ushort_add_diagonal (gsl_matrix_ushort * a, const unsigned short x);
 
 /***********************************************************************/
 /* The functions below are obsolete                                    */

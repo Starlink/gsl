@@ -242,9 +242,9 @@ int gsl_matrix_long_double_add (gsl_matrix_long_double * a, const gsl_matrix_lon
 int gsl_matrix_long_double_sub (gsl_matrix_long_double * a, const gsl_matrix_long_double * b);
 int gsl_matrix_long_double_mul_elements (gsl_matrix_long_double * a, const gsl_matrix_long_double * b);
 int gsl_matrix_long_double_div_elements (gsl_matrix_long_double * a, const gsl_matrix_long_double * b);
-int gsl_matrix_long_double_scale (gsl_matrix_long_double * a, const double x);
-int gsl_matrix_long_double_add_constant (gsl_matrix_long_double * a, const double x);
-int gsl_matrix_long_double_add_diagonal (gsl_matrix_long_double * a, const double x);
+int gsl_matrix_long_double_scale (gsl_matrix_long_double * a, const long double x);
+int gsl_matrix_long_double_add_constant (gsl_matrix_long_double * a, const long double x);
+int gsl_matrix_long_double_add_diagonal (gsl_matrix_long_double * a, const long double x);
 
 /***********************************************************************/
 /* The functions below are obsolete                                    */

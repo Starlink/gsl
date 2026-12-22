@@ -152,8 +152,8 @@ int gsl_vector_uint_add (gsl_vector_uint * a, const gsl_vector_uint * b);
 int gsl_vector_uint_sub (gsl_vector_uint * a, const gsl_vector_uint * b);
 int gsl_vector_uint_mul (gsl_vector_uint * a, const gsl_vector_uint * b);
 int gsl_vector_uint_div (gsl_vector_uint * a, const gsl_vector_uint * b);
-int gsl_vector_uint_scale (gsl_vector_uint * a, const double x);
-int gsl_vector_uint_add_constant (gsl_vector_uint * a, const double x);
+int gsl_vector_uint_scale (gsl_vector_uint * a, const unsigned int x);
+int gsl_vector_uint_add_constant (gsl_vector_uint * a, const unsigned int x);
 
 int gsl_vector_uint_equal (const gsl_vector_uint * u, 
                             const gsl_vector_uint * v);
