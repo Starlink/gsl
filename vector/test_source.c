@@ -719,7 +719,7 @@ FUNCTION (test, file) (size_t stride, size_t N)
   size_t i;
 
   {
-    FILE *f = fopen ("test.dat", "wb");
+    FILE *f = fopen (TEST_FILE ".dat", "wb");
 
     for (i = 0; i < N; i++)
       {
@@ -732,7 +732,7 @@ FUNCTION (test, file) (size_t stride, size_t N)
   }
 
   {
-    FILE *f = fopen ("test.dat", "rb");
+    FILE *f = fopen (TEST_FILE ".dat", "rb");
 
     FUNCTION (gsl_vector, fread) (f, w);
 
@@ -764,7 +764,7 @@ FUNCTION (test, text) (size_t stride, size_t N)
   size_t i;
 
   {
-    FILE *f = fopen ("test.txt", "w");
+    FILE *f = fopen (TEST_FILE ".txt", "w");
 
     for (i = 0; i < N; i++)
       {
@@ -777,7 +777,7 @@ FUNCTION (test, text) (size_t stride, size_t N)
   }
 
   {
-    FILE *f = fopen ("test.txt", "r");
+    FILE *f = fopen (TEST_FILE ".txt", "r");
 
     FUNCTION (gsl_vector, fscanf) (f, w);
 

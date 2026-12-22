@@ -38,6 +38,12 @@ int status = 0;
 #define DESC ""
 #endif
 
+/* test and test_static can run at the same time, so each writes and
+   reads back files with its own name. */
+#ifndef TEST_FILE
+#define TEST_FILE "test"
+#endif
+
 #define BASE_GSL_COMPLEX_LONG
 #include "templates_on.h"
 #include "test_complex_source.c"

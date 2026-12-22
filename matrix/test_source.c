@@ -624,7 +624,7 @@ FUNCTION (test, text) (const size_t M, const size_t N)
   int k = 0;
 
   {
-    FILE *f = fopen ("test.txt", "w");
+    FILE *f = fopen (TEST_FILE ".txt", "w");
 
     for (i = 0; i < M; i++)
       {
@@ -640,7 +640,7 @@ FUNCTION (test, text) (const size_t M, const size_t N)
   }
 
   {
-    FILE *f = fopen ("test.txt", "r");
+    FILE *f = fopen (TEST_FILE ".txt", "r");
     TYPE (gsl_matrix) * mm = FUNCTION (gsl_matrix, alloc) (M, N);
     status = 0;
 
@@ -675,7 +675,7 @@ FUNCTION (test, binary) (const size_t M, const size_t N)
   size_t k = 0;
 
   {
-    FILE *f = fopen ("test.dat", "wb");
+    FILE *f = fopen (TEST_FILE ".dat", "wb");
     k = 0;
     for (i = 0; i < M; i++)
       {
@@ -691,7 +691,7 @@ FUNCTION (test, binary) (const size_t M, const size_t N)
   }
 
   {
-    FILE *f = fopen ("test.dat", "rb");
+    FILE *f = fopen (TEST_FILE ".dat", "rb");
     TYPE (gsl_matrix) * mm = FUNCTION (gsl_matrix, alloc) (M, N);
     status = 0;
 
@@ -726,7 +726,7 @@ FUNCTION (test, binary_noncontiguous) (const size_t M, const size_t N)
   size_t k = 0;
 
   {
-    FILE *f = fopen ("test.dat", "wb");
+    FILE *f = fopen (TEST_FILE ".dat", "wb");
     k = 0;
     for (i = 0; i < M; i++)
       {
@@ -742,7 +742,7 @@ FUNCTION (test, binary_noncontiguous) (const size_t M, const size_t N)
   }
 
   {
-    FILE *f = fopen ("test.dat", "rb");
+    FILE *f = fopen (TEST_FILE ".dat", "rb");
     TYPE (gsl_matrix) * ll = FUNCTION (gsl_matrix, alloc) (M+1, N+1);
     VIEW (gsl_matrix, view) mm = FUNCTION (gsl_matrix, submatrix) (ll, 0, 0, M, N);
     status = 0;
