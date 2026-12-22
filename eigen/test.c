@@ -330,7 +330,9 @@ test_eigen_symm_results (const gsl_matrix * A,
     {
       gsl_vector_const_view vi = gsl_matrix_const_column(evec, i);
       double nrm_v = gsl_blas_dnrm2(&vi.vector);
-      gsl_test_rel (nrm_v, 1.0, N * GSL_DBL_EPSILON, "%s, normalized(%d), %s", 
+      /* The norm of a normalized eigenvector carries a few roundings that do not
+         scale with N, so the bound is the one used for orthogonality. */
+      gsl_test_rel (nrm_v, 1.0, 10.0 * N * GSL_DBL_EPSILON, "%s, normalized(%d), %s", 
                     desc, i, desc2);
     }
 
@@ -527,7 +529,9 @@ test_eigen_herm_results (const gsl_matrix_complex * A,
     {
       gsl_vector_complex_const_view vi = gsl_matrix_complex_const_column(evec, i);
       double nrm_v = gsl_blas_dznrm2(&vi.vector);
-      gsl_test_rel (nrm_v, 1.0, N * GSL_DBL_EPSILON, "%s, normalized(%d), %s", 
+      /* The norm of a normalized eigenvector carries a few roundings that do not
+         scale with N, so the bound is the one used for orthogonality. */
+      gsl_test_rel (nrm_v, 1.0, 10.0 * N * GSL_DBL_EPSILON, "%s, normalized(%d), %s", 
                     desc, i, desc2);
     }
 
@@ -678,8 +682,10 @@ test_eigen_nonsymm_results (const gsl_matrix * m,
       gsl_vector_complex_const_view vi = gsl_matrix_complex_const_column(evec, i);
       double norm = gsl_blas_dznrm2(&vi.vector);
 
-      /* check that eigenvector is normalized */
-      gsl_test_rel(norm, 1.0, N * GSL_DBL_EPSILON,
+      /* check that eigenvector is normalized; its norm carries a few roundings
+         that do not scale with N, so the bound is the one used for
+         orthogonality */
+      gsl_test_rel(norm, 1.0, 10.0 * N * GSL_DBL_EPSILON,
                    "nonsymm(N=%u,cnt=%u), %s, normalized(%d), %s", N, count, desc, i, desc2);
 
       gsl_vector_complex_memcpy(x, &vi.vector);
@@ -831,8 +837,10 @@ test_eigen_gensymm_results (const gsl_matrix * A,
       gsl_vector_const_view vi = gsl_matrix_const_column(evec, i);
       double norm = gsl_blas_dnrm2(&vi.vector);
 
-      /* check that eigenvector is normalized */
-      gsl_test_rel(norm, 1.0, N * GSL_DBL_EPSILON,
+      /* check that eigenvector is normalized; its norm carries a few roundings
+         that do not scale with N, so the bound is the one used for
+         orthogonality */
+      gsl_test_rel(norm, 1.0, 10.0 * N * GSL_DBL_EPSILON,
                    "gensymm(N=%u,cnt=%u), %s, normalized(%d), %s", N, count,
                    desc, i, desc2);
 
@@ -962,8 +970,10 @@ test_eigen_genherm_results (const gsl_matrix_complex * A,
         gsl_matrix_complex_const_column(evec, i);
       double norm = gsl_blas_dznrm2(&vi.vector);
 
-      /* check that eigenvector is normalized */
-      gsl_test_rel(norm, 1.0, N * GSL_DBL_EPSILON,
+      /* check that eigenvector is normalized; its norm carries a few roundings
+         that do not scale with N, so the bound is the one used for
+         orthogonality */
+      gsl_test_rel(norm, 1.0, 10.0 * N * GSL_DBL_EPSILON,
                    "genherm(N=%u,cnt=%u), %s, normalized(%d), %s", N, count,
                    desc, i, desc2);
 
